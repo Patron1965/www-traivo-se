@@ -2,17 +2,13 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  Calendar, Smartphone, Route, MapPin, Brain,
-  ArrowRight, Users, CreditCard, X, ChevronDown,
+  ArrowRight, X, ChevronDown,
   Recycle, Wrench, Building2, Truck, HeartPulse,
   Check, Minus
 } from "lucide-react";
 import MondayHero from "@/components/MondayHero";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import IndustriesSection from "@/components/IndustriesSection";
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger
-} from "@/components/ui/dialog";
 import { useT } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
 import FAQ from "@/components/FAQ";
@@ -20,15 +16,6 @@ import FAQ from "@/components/FAQ";
 const Index = () => {
   const t = useT();
   const [activeIndustry, setActiveIndustry] = useState<string | null>(null);
-
-  const features = [
-    { icon: Calendar, title: t({ sv: "Schemaläggning", en: "Scheduling" }),       desc: t({ sv: "Automatisk planering som tar hänsyn till kompetens, geografi och kapacitet.", en: "Automatic planning that accounts for skills, geography and capacity." }) },
-    { icon: Route,    title: t({ sv: "Smartare rutter", en: "Smarter routes" }),  desc: t({ sv: "Ruttoptimering baserad på riktiga vägar – inte fågelvägen.",                  en: "Route optimization based on real roads — not as the crow flies." }) },
-    { icon: Smartphone,title:t({ sv: "Mobilapp offline", en: "Offline mobile app" }),desc:t({ sv: "Fungerar utan nät, med protokoll och foto. Synkar automatiskt.",            en: "Works without coverage, with checklists and photos. Syncs automatically." }) },
-    { icon: MapPin,   title: t({ sv: "GPS & akuttilldelning", en: "GPS & urgent dispatch" }), desc: t({ sv: "Realtidskarta med positioner. Akutjobb till närmaste tekniker.", en: "Real-time map with positions. Urgent jobs to the nearest technician." }) },
-    { icon: Brain,    title: t({ sv: "AI-analys", en: "AI analysis" }),           desc: t({ sv: "Hittar avvikelser innan de blir problem. Prediktivt underhåll.",             en: "Finds anomalies before they become problems. Predictive maintenance." }) },
-    { icon: CreditCard,title:t({ sv: "Fakturering & kundportal", en: "Invoicing & customer portal" }), desc: t({ sv: "Faktura, bokning och besökshistorik – i samma system.", en: "Invoicing, booking and visit history — in one system." }) },
-  ];
 
   const industries = [
     {
@@ -396,95 +383,6 @@ const Index = () => {
               <p>{t({ sv: "Vi startade Traivo för att vi själva var frustrerade. Vi visste att AI kunde lösa planering, optimering och analys på ett sätt som inte var möjligt för fem år sedan. Men vi visste också att tekniken är värdelös om den inte förstår verkligheten: att en tekniker inte kan vara på två ställen samtidigt, att akutjobb inte väntar, och att en app som kräver 4G i ett garage är meningslös.", en: "We started Traivo because we were frustrated ourselves. We knew AI could solve planning, optimization and analysis in ways that weren’t possible five years ago. But we also knew the tech is useless if it doesn’t understand reality: a technician can’t be in two places at once, urgent jobs don’t wait, and an app that needs 4G in a basement is pointless." })}</p>
               <p>{t({ sv: "Traivo är inte byggt för demos. Det är byggt för måndag morgon kl 06:30.", en: "Traivo isn’t built for demos. It’s built for Monday morning at 06:30." })}</p>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* TARGET POPUP */}
-      <section className="py-16 md:py-20 px-4 sm:px-6 border-t border-border">
-        <div className="max-w-2xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <Dialog>
-              <DialogTrigger asChild>
-                <button className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-primary/20 text-sm font-medium text-foreground/90 hover:border-primary/40 hover:bg-primary/[0.04] transition-all duration-300">
-                  <Users className="w-4 h-4 text-primary/60" />
-                  {t({ sv: "Vem är Traivo till för?", en: "Who is Traivo for?" })}
-                </button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-lg">
-                <DialogHeader>
-                  <DialogTitle className="font-display text-xl font-bold">
-                    {t({ sv: "Vem är Traivo till för?", en: "Who is Traivo for?" })}
-                  </DialogTitle>
-                </DialogHeader>
-                <div className="text-sm text-muted-foreground leading-relaxed space-y-4 pt-2">
-                  <p>{t({ sv: "Traivo är till för dig som driver serviceverksamhet där tekniker åker ut till kund – VVS, el, kyla, hissar, fastighet, IT, säkerhet, vitvaror, maskinservice eller sophantering.", en: "Traivo is for you if you run a service operation where technicians go out to customers — plumbing, electrical, cooling, elevators, property, IT, security, appliances, machinery or waste." })}</p>
-                  <p>{t({ sv: "Om dina tekniker kör rutter och du schemalägger uppdrag varje dag, är Traivo byggt för dig.", en: "If your technicians drive routes and you schedule jobs every day, Traivo is built for you." })}</p>
-                </div>
-              </DialogContent>
-            </Dialog>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section className="py-24 md:py-28 px-4 sm:px-6 border-t border-border">
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="max-w-2xl mb-8">
-            <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-primary mb-4 block">
-              {t({ sv: "Plattformen", en: "The platform" })}
-            </span>
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-5">
-              {t({ sv: "En plattform. Hela kedjan.", en: "One platform. The whole chain." })}
-            </h2>
-            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              {t({
-                sv: "Ett system som håller hela dagen – från första jobbet kl 07:00 till sista fakturan kl 17:00. Byggt på operativ erfarenhet, inte på demos.",
-                en: "One system that holds up all day — from the first job at 07:00 to the last invoice at 17:00. Built on operational experience, not on demos.",
-              })}
-            </p>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="glass-subtle rounded-xl p-5 group hover:border-primary/15 transition-all duration-300"
-              >
-                <f.icon className="w-4 h-4 text-primary mb-3 opacity-60 group-hover:opacity-100 transition-opacity" />
-                <h3 className="text-sm font-semibold mb-1.5">{f.title}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">{f.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm md:text-base text-foreground/80 font-medium max-w-2xl leading-relaxed">
-            {t({
-              sv: "Slut på att jaga information mellan fem system. Planering, rutt, jobb, protokoll, faktura, analys – samma plattform, samma data, samma sanning.",
-              en: "No more chasing information between five systems. Planning, route, job, report, invoice, analysis — same platform, same data, same truth.",
-            })}
-          </motion.p>
-        </div>
-      </section>
-
-      {/* CLOSING */}
-      <section className="py-20 px-4 sm:px-6 border-t border-border bg-noise relative">
-        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <p className="font-display text-xl md:text-2xl font-medium leading-relaxed text-foreground/90 mb-4">
-              {t({ sv: "Det är ingen magi. Det är 15 års vardag, översatt till mjukvara.", en: "It’s not magic. It’s 15 years of everyday work, translated into software." })}
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-lg mx-auto">
-              {t({
-                sv: "Operativ fältserviceerfarenhet kombinerad med djup AI-kompetens. Inte för att revolutionera en bransch – utan för att äntligen ge den ett verktyg som håller hela dagen.",
-                en: "Operational field service experience combined with deep AI know-how. Not to disrupt an industry — but to finally give it a tool that holds up all day.",
-              })}
-            </p>
           </motion.div>
         </div>
       </section>

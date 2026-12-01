@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Brain, Lock, ChevronDown, Sparkles } from "lucide-react";
+import { ArrowRight, Brain, Lock, ChevronDown } from "lucide-react";
 import { useT } from "@/i18n/LanguageContext";
+import { Button } from "@/components/ui/button";
 
 type Level = "business" | "tech";
 const LEVEL_STORAGE_KEY = "traivo-answer-level";
@@ -28,9 +29,7 @@ const MondayHero = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-noise px-4 sm:px-6 pt-24 pb-20 md:pt-32 md:pb-28">
-      <div className="absolute top-0 right-0 w-[min(500px,90vw)] h-[min(500px,90vw)] rounded-full bg-primary/[0.04] blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[min(300px,80vw)] h-[min(300px,80vw)] rounded-full bg-accent/[0.03] blur-[100px] pointer-events-none" />
+    <section className="relative overflow-hidden bg-noise px-4 sm:px-6 pt-12 pb-12 md:pt-16 md:pb-16">
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
@@ -73,7 +72,7 @@ const MondayHero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-foreground/85 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-12"
+          className="text-foreground/85 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-6"
         >
           {t({
             sv: "Ett system för fältarbetet — schemaläggning, ruttoptimering, mobilapp och kundportal i samma plattform.",
@@ -88,39 +87,27 @@ const MondayHero = () => {
           transition={{ delay: 0.45 }}
           className="mx-auto max-w-2xl"
         >
-          <div className="relative rounded-2xl border border-primary/30 bg-card/40 backdrop-blur-sm p-6 sm:p-8 shadow-[0_0_40px_hsl(var(--primary)/0.08)]">
-            <div className="flex items-center justify-center gap-2 mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-primary" strokeWidth={2.5} />
-              <span className="text-xs font-medium uppercase tracking-[0.25em] text-primary">
-                {t({ sv: "Börja här", en: "Start here" })}
-              </span>
-            </div>
-            <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-semibold text-foreground mb-3 leading-tight">
-              {t({
-                sv: "Beskriv din verksamhet — få ett konkret svar direkt.",
-                en: "Describe your operation — get a concrete answer right away.",
-              })}
-            </h2>
-            <p className="text-base sm:text-lg text-foreground/85 leading-relaxed mb-6 max-w-xl mx-auto">
-              {t({
-                sv: "Hjärnan är vår AI-rådgivare. Berätta hur ni jobbar idag, så får du en analys av vad Traivo skulle göra för just er — anonymt och utan säljsamtal.",
-                en: "The Brain is our AI advisor. Tell it how you work today and get an analysis of what Traivo would do for you — anonymously and without sales calls.",
-              })}
-            </p>
+          <Button asChild size="lg" className="group h-14 px-8 text-base font-semibold">
             <Link
               id="ai-chat"
               to="/hjarna#brain-input"
-              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm sm:text-base shadow-[0_4px_24px_hsl(var(--primary)/0.3)] hover:shadow-[0_6px_32px_hsl(var(--primary)/0.4)] hover:scale-[1.02] active:scale-[0.99] transition-all"
             >
               <span className="relative inline-flex items-center justify-center w-5 h-5">
-                <span className="absolute inset-0 rounded-full bg-primary-foreground/30 animate-ping [animation-duration:1.5s]" />
-                <Brain className="relative w-4 h-4 animate-pulse [animation-duration:3s]" strokeWidth={2.5} />
+                <span className="absolute inset-0 rounded-full bg-primary-foreground/30 animate-ping [animation-duration:1.5s] motion-reduce:animate-none" />
+                <Brain className="relative w-4 h-4 animate-pulse [animation-duration:3s] motion-reduce:animate-none" strokeWidth={2.5} />
               </span>
               {t({ sv: "Öppna Hjärnan", en: "Open the Brain" })}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" strokeWidth={2.5} />
             </Link>
+          </Button>
+          <p className="text-base text-foreground/85 leading-relaxed mt-4 max-w-xl mx-auto">
+            {t({
+              sv: "Beskriv hur ni jobbar idag. Hjärnan, vår AI-rådgivare, visar hur Traivo kan hjälpa just er.",
+              en: "Describe how you work today. The Brain, our AI advisor, shows how Traivo can help your operation.",
+            })}
+          </p>
 
-            <div className="mt-5 flex items-center justify-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
+            <div className="mt-3 flex items-center justify-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
               <Lock className="w-3.5 h-3.5" />
               <span>
                 {t({
@@ -129,14 +116,14 @@ const MondayHero = () => {
                 })}
               </span>
             </div>
-          </div>
 
           {/* Diskret nivå-väljare */}
-          <div className="flex flex-col items-center gap-2 mt-6">
-            <button
+          <div className="flex flex-col items-center gap-2 mt-3">
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => setShowLevel((v) => !v)}
-              className="inline-flex items-center gap-1 text-xs text-foreground/75 hover:text-foreground transition-colors"
+              className="h-auto py-2 gap-1 text-xs text-foreground/75 hover:text-foreground"
               aria-expanded={showLevel}
             >
               <span>
@@ -147,7 +134,7 @@ const MondayHero = () => {
                   : t({ sv: "Anpassa svarsnivå", en: "Adjust answer level" })}
               </span>
               <ChevronDown className={`w-3 h-3 transition-transform ${showLevel ? "rotate-180" : ""}`} strokeWidth={2.5} />
-            </button>
+            </Button>
 
             {showLevel && (
               <motion.div
@@ -161,19 +148,20 @@ const MondayHero = () => {
                 ] as { id: Level; label: string }[]).map((opt) => {
                   const active = level === opt.id;
                   return (
-                    <button
+                    <Button
+                      variant="ghost"
                       key={opt.id}
                       type="button"
                       onClick={() => chooseLevel(opt.id)}
                       aria-pressed={active}
-                      className={`px-3 py-1.5 rounded-lg text-xs transition-all ${
+                      className={`h-auto px-3 py-1.5 rounded-lg text-xs transition-all ${
                         active
                           ? "bg-primary/15 text-primary border border-primary/30"
                           : "text-muted-foreground border border-transparent hover:text-foreground"
                       }`}
                     >
                       {opt.label}
-                    </button>
+                    </Button>
                   );
                 })}
               </motion.div>
