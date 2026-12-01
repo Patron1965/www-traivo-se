@@ -9,6 +9,7 @@ import {
 import MondayHero from "@/components/MondayHero";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import IndustriesSection from "@/components/IndustriesSection";
+import TrustRow from "@/components/TrustRow";
 import { useT } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
 import FAQ from "@/components/FAQ";
@@ -161,6 +162,7 @@ const Index = () => {
       />
       <MondayHero />
       <HowItWorksSection />
+      <TrustRow />
       <IndustriesSection />
 
       {/* IS / IS NOT */}
