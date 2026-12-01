@@ -88,21 +88,6 @@ const Pricing = () => {
       ],
       onboarding: { sv: "På plats: 6–10 dagar. Kostnad för migrering från befintligt system kan tillkomma.", en: "On site: 6–10 days. Migration from existing system may incur additional cost." },
     },
-    {
-      id: "enterprise",
-      name: "Enterprise",
-      range: { sv: "75+ tekniker / anpassat", en: "75+ technicians / custom" },
-      price: null,
-      desc: t({ sv: "SSO, SLA, dedikerad miljö och on-prem-option.", en: "SSO, SLA, dedicated environment and on-prem option." }) as any,
-      features: [
-        { sv: "Allt i Scale", en: "Everything in Scale" },
-        { sv: "SSO & avancerad åtkomstkontroll", en: "SSO & advanced access control" },
-        { sv: "Dedikerad miljö & SLA", en: "Dedicated environment & SLA" },
-        { sv: "On-prem-option", en: "On-prem option" },
-        { sv: "Anpassad onboarding & utbildning", en: "Custom onboarding & training" },
-      ],
-      onboarding: { sv: "Anpassad onboarding. Kostnad för migrering från befintligt system kan tillkomma.", en: "Custom onboarding. Migration from existing system may incur additional cost." },
-    },
   ];
 
   // ROI: conservative 35 min/technician/day = 35/60 h
@@ -111,7 +96,7 @@ const Pricing = () => {
 
   // Match technicians to recommended tier for ROI plan cost
   const matchedTier =
-    technicians <= 10 ? tiers[0] : technicians <= 25 ? tiers[1] : technicians <= 75 ? tiers[2] : tiers[3];
+    technicians <= 10 ? tiers[0] : technicians <= 25 ? tiers[1] : tiers[2];
   const matchedYearlyCost = matchedTier.price ? matchedTier.price * 12 : 0;
   const net = yearlyValue - matchedYearlyCost;
   const roiMultiple = matchedYearlyCost > 0 ? yearlyValue / matchedYearlyCost : 0;
@@ -122,8 +107,8 @@ const Pricing = () => {
         path="/priser"
         title={t({ sv: "Priser – tre planer, transparent pris | Traivo", en: "Pricing – three plans, transparent pricing | Traivo" })}
         description={t({
-          sv: "Från 4 900 kr/mån. Tre planer för fältservice — Start, Team och Scale — plus Enterprise. Fortnox ingår, ingen bindningstid.",
-          en: "From 4,900 SEK/mo. Three plans for field service — Start, Team and Scale — plus Enterprise. Fortnox included, no lock-in.",
+          sv: "Från 4 900 kr/mån. Tre planer för fältservice — Start, Team och Scale. Fortnox ingår, ingen bindningstid.",
+          en: "From 4,900 SEK/mo. Three plans for field service — Start, Team and Scale. Fortnox included, no lock-in.",
         })}
       />
 
@@ -162,7 +147,7 @@ const Pricing = () => {
 
       {/* Plans */}
       <section className="px-4 sm:px-6 pb-16">
-        <div className="max-w-6xl mx-auto grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="max-w-6xl mx-auto grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {tiers.map((tier) => {
             const isRec = tier.recommended;
             return (
@@ -229,8 +214,8 @@ const Pricing = () => {
 
         <motion.p {...fadeIn} className="text-center mt-10 text-xs text-muted-foreground">
           {t({
-            sv: "Priserna är exklusive moms. Månadsuppsägning, ingen bindningstid.",
-            en: "Prices exclude VAT. Monthly cancellation, no lock-in.",
+            sv: "Priserna är exklusive moms. Månadsuppsägning, ingen bindningstid. Fler än 75 tekniker? Hör av er så tar vi fram en offert.",
+            en: "Prices exclude VAT. Monthly cancellation, no lock-in. More than 75 technicians? Get in touch for a quote.",
           })}
         </motion.p>
       </section>
