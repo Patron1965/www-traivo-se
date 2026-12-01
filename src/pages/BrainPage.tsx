@@ -7,7 +7,7 @@ import {
   Trash2, Building2, Users, MapPin,
   Wrench, Snowflake, Zap, Leaf, Truck, HardHat,
   ShieldCheck, EyeOff, Clock, PhoneOff, Database, FileText,
-  Globe, X,
+  Globe, X, ArrowRight,
 } from "lucide-react";
 
 import { useT, useLang } from "@/i18n/LanguageContext";
@@ -358,6 +358,27 @@ const Brain_Page = () => {
               en: "Tell us how you work today – without leaving name, email or company. The Brain suggests which parts of Traivo would make a difference, or honestly says if we're not right for you.",
             })}
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+            className="mt-6 flex justify-center"
+          >
+            <Link
+              to="/traivo-one"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary/30 bg-card/40 text-sm font-medium text-foreground hover:text-primary hover:border-primary/50 hover:bg-card/60 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {t({
+                sv: "Se vad Traivo One gör",
+                en: "See what Traivo One does",
+              })}
+              <ArrowRight
+                className="w-4 h-4 text-primary group-hover:translate-x-0.5 transition-transform"
+                strokeWidth={2.5}
+              />
+            </Link>
+          </motion.div>
         </div>
       </section>
 
