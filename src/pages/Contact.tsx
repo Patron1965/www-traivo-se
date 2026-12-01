@@ -1,4 +1,5 @@
 import { useState, FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,6 +14,8 @@ import SEO from "@/components/SEO";
 
 const Contact = () => {
   const t = useT();
+  const [searchParams] = useSearchParams();
+  const plan = searchParams.get("plan");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
@@ -166,7 +169,7 @@ const Contact = () => {
                 <label htmlFor="message" className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5 block">
                   {t({ sv: "Berätta", en: "Tell us more" })}
                 </label>
-                <Textarea id="message" name="message" placeholder={t({ sv: "Vilken bransch? Utmaningar? Antal tekniker?", en: "Which industry? Challenges? Number of technicians?" })} rows={4} maxLength={5000} className="bg-secondary/30 border-border text-base md:text-sm" />
+                <Textarea id="message" name="message" placeholder={t({ sv: "Vilken bransch? Utmaningar? Antal tekniker?", en: "Which industry? Challenges? Number of technicians?" })} rows={4} maxLength={5000} defaultValue={plan && ["Start","Team","Scale"].includes(plan) ? t({ sv: `Vi vill beställa planen ${plan}.`, en: `We would like to order the ${plan} plan.` }) : undefined} className="bg-secondary/30 border-border text-base md:text-sm" />
               </div>
               <button
                 type="submit"

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useT, useLang } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
@@ -207,6 +209,16 @@ const Pricing = () => {
                   </span>
                   {t(tier.onboarding)}
                 </div>
+
+                <Button asChild size="lg" variant={isRec ? "default" : "outline"} className="mt-5 w-full h-12 text-base">
+                  <Link to={`/kontakt?plan=${tier.name}`}>
+                    {t({ sv: `Beställ ${tier.name}`, en: `Order ${tier.name}` })}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+                <a href={`mailto:info@traivo.se?subject=${encodeURIComponent(`Beställning ${tier.name}`)}`} className="mt-2 text-center text-xs text-muted-foreground hover:text-primary underline-offset-4 hover:underline">
+                  {t({ sv: "eller mejla info@traivo.se", en: "or email info@traivo.se" })}
+                </a>
               </motion.div>
             );
           })}
