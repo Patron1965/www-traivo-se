@@ -74,7 +74,7 @@ const HowItWorksSection = () => {
                 t({ sv: "Fordon & kapacitet", en: "Vehicles & capacity" }),
                 t({ sv: "Kompetenser", en: "Skills" }),
                 t({ sv: "Tidsfönster & öppettider", en: "Time windows & hours" }),
-                t({ sv: "Tömnings-/serviceintervall", en: "Service intervals" }),
+                t({ sv: "Service- & besöksintervall", en: "Service & visit intervals" }),
               ].map((label) => (
                 <span
                   key={label}

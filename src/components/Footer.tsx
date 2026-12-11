@@ -62,11 +62,18 @@ const Footer = () => {
               {t({ sv: "Branscher", en: "Industries" })}
             </h4>
             <div className="space-y-3 text-sm text-foreground/75">
-              <span className="block">{t({ sv: "Avfallshantering", en: "Waste management" })}</span>
-              <span className="block">{t({ sv: "Fastighetsskötsel", en: "Property maintenance" })}</span>
-              <span className="block">{t({ sv: "Teknisk service", en: "Technical service" })}</span>
-              <span className="block">{t({ sv: "Snöröjning", en: "Snow clearing" })}</span>
-              <span className="block">{t({ sv: "Miljö & Energi", en: "Environment & Energy" })}</span>
+              {[
+                { sv: "Fastighetsskötsel & utemiljö", en: "Property & grounds" },
+                { sv: "Teknisk service & installation", en: "Technical service & installation" },
+                { sv: "Butiks- & kedjeservice", en: "Retail & chain service" },
+                { sv: "Avfall, återvinning & renhållning", en: "Waste, recycling & sanitation" },
+                { sv: "Hiss, port & säkerhet", en: "Elevators, gates & security" },
+                { sv: "Sotning & brandskydd", en: "Chimney sweeping & fire safety" },
+                { sv: "Skadedjursbekämpning & sanering", en: "Pest control & remediation" },
+                { sv: "Kommunal drift & infrastruktur", en: "Municipal operations" },
+              ].map((b) => (
+                <Link key={b.sv} to="/#branscher" className="block hover:text-foreground transition-colors">{t(b)}</Link>
+              ))}
             </div>
           </div>
         </div>

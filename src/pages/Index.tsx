@@ -1,14 +1,12 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, X, ChevronDown,
-  Recycle, Wrench, Building2, Truck, HeartPulse,
-  Check, Minus
+  ArrowRight, Check, Minus
 } from "lucide-react";
 import MondayHero from "@/components/MondayHero";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import IndustriesSection from "@/components/IndustriesSection";
+import UniqueSection from "@/components/UniqueSection";
 import TrustRow from "@/components/TrustRow";
 import { useT } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
@@ -16,125 +14,7 @@ import FAQ from "@/components/FAQ";
 
 const Index = () => {
   const t = useT();
-  const [activeIndustry, setActiveIndustry] = useState<string | null>(null);
 
-  const industries = [
-    {
-      id: "miljo",
-      icon: Recycle,
-      title: t({ sv: "Miljö, återvinning & avfall", en: "Environment, recycling & waste" }),
-      desc:  t({ sv: "Geofencing av tömningsställen, ruttoptimering för tunga fordon, snabb hantering av budningar och extratömningar.", en: "Geofencing of pickup points, route optimization for heavy vehicles, fast handling of on-demand and extra collections." }),
-      examples: [
-        t({ sv: "Automatisk omplanering när en kund bokar extratömning kl 09:14", en: "Automatic re-planning when a customer books an extra pickup at 09:14" }),
-        t({ sv: "Geofence runt varje tömningsställe – verifierar att jobbet faktiskt utfördes", en: "Geofence around every pickup point — verifies the job was actually done" }),
-        t({ sv: "Ruttcache för tunga fordon som tar hänsyn till broar, vikt och vändzoner", en: "Route cache for heavy vehicles that respects bridges, weight and turning zones" }),
-      ],
-    },
-    {
-      id: "teknisk-service",
-      icon: Wrench,
-      title: t({ sv: "Tekniska installationer & service", en: "Technical installations & service" }),
-      desc:  t({ sv: "Vitvaror, fiber, hiss, kyla. Koppling mellan avtal, artiklar och teknikerns kompetens – med snabb dokumentation i fält.", en: "Appliances, fiber, elevators, cooling. Linking contracts, articles and technician skills — with fast field documentation." }),
-      examples: [
-        t({ sv: "Matchar jobbet mot tekniker med rätt certifikat och reservdelar i bilen", en: "Matches the job to a technician with the right certifications and spare parts in the van" }),
-        t({ sv: "Protokoll med foto signeras i appen – även utan täckning i källaren", en: "Reports with photos are signed in the app — even without coverage in the basement" }),
-        t({ sv: "Avtalskoppling: rätt artikel, rätt pris, rätt garanti automatiskt på fakturan", en: "Contract linking: right article, right price, right warranty — automatically on the invoice" }),
-      ],
-    },
-    {
-      id: "fastighet",
-      icon: Building2,
-      title: t({ sv: "Fastighet & facility management", en: "Property & facility management" }),
-      desc:  t({ sv: "Yttre skötsel, trappstädning, snöröjning, rondering. Årsplanering, QR-kvitto på utfört arbete och prediktivt underhåll.", en: "Grounds maintenance, stairwell cleaning, snow clearing, rounds. Annual planning, QR receipt of completed work and predictive maintenance." }),
-      examples: [
-        t({ sv: "Årshjul för rondering – systemet skapar veckans jobb automatiskt", en: "Annual cycle for rounds — the system creates the week’s jobs automatically" }),
-        t({ sv: "QR-kod vid varje objekt: skanna för att kvittera utfört arbete", en: "QR code at every site: scan to confirm completed work" }),
-        t({ sv: "Snöröjning aktiveras av väderdata – jobb pushas innan kunden hinner ringa", en: "Snow clearing is triggered by weather data — jobs go out before the customer calls" }),
-      ],
-    },
-    {
-      id: "transport",
-      icon: Truck,
-      title: t({ sv: "Transport & last mile", en: "Transport & last mile" }),
-      desc:  t({ sv: "Distribution där rutter ändras dagligen. What-if-analys, automatisk omplanering och kundportal med live-leveransstatus.", en: "Distribution where routes change daily. What-if analysis, automatic re-planning and a customer portal with live delivery status." }),
-      examples: [
-        t({ sv: "What-if: \"Vad händer om bil 4 går sönder kl 11?\" – ny plan på sekunder", en: "What-if: \"What happens if van 4 breaks down at 11?\" — new plan in seconds" }),
-        t({ sv: "Live-spårning för slutkund med ETA – färre samtal till kundtjänst", en: "Live tracking for end customers with ETA — fewer calls to customer service" }),
-        t({ sv: "Optimering tar hänsyn till lossningstid, inte bara körsträcka", en: "Optimization accounts for unloading time, not just driving distance" }),
-      ],
-    },
-    {
-      id: "hemtjanst",
-      icon: HeartPulse,
-      title: t({ sv: "Hemtjänst & mobil vård", en: "Home care & mobile health" }),
-      desc:  t({ sv: "Hårda tidsfönster och slotpreferenser per brukare. Heatmaps som visar belastning per område innan personalen blir överkörd.", en: "Hard time windows and slot preferences per resident. Heatmaps that show area load before staff get overwhelmed." }),
-      examples: [
-        t({ sv: "Slotpreferenser per brukare respekteras – samma personal så långt det går", en: "Slot preferences per resident are respected — same staff as far as possible" }),
-        t({ sv: "Heatmap visar överbelastade områden innan schemat publiceras", en: "Heatmaps show overloaded areas before the schedule is published" }),
-        t({ sv: "Akut sjukfrånvaro: AI föreslår omfördelning som håller tidsfönstren", en: "Sudden sick leave: AI proposes a redistribution that keeps the time windows" }),
-      ],
-    },
-  ];
-
-  type Industry = (typeof industries)[number];
-
-  const IndustryCard = ({ ind, index }: { ind: Industry; index: number }) => {
-    const [expanded, setExpanded] = useState(false);
-    return (
-      <motion.div
-        layout
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.05 }}
-        className={`glass-subtle rounded-xl p-6 group hover:border-primary/15 transition-all duration-300 ${
-          expanded ? "border-primary/25" : ""
-        }`}
-      >
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
-            <ind.icon className="w-4 h-4 text-primary" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold mb-1.5">{ind.title}</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">{ind.desc}</p>
-
-            <button
-              onClick={() => setExpanded((v) => !v)}
-              aria-expanded={expanded}
-              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-primary/80 hover:text-primary transition-colors"
-            >
-              {expanded
-                ? t({ sv: "Dölj exempel", en: "Hide examples" })
-                : t({ sv: "Visa alla exempel", en: "Show all examples" })}
-              <ChevronDown
-                className={`w-3 h-3 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-              />
-            </button>
-
-            {expanded && (
-              <motion.ul
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                transition={{ duration: 0.25 }}
-                className="mt-3 pt-3 border-t border-border/60 space-y-2.5 overflow-hidden"
-              >
-                {ind.examples.map((ex) => (
-                  <li
-                    key={ex}
-                    className="flex items-start gap-2.5 text-xs text-foreground/85 leading-relaxed"
-                  >
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-primary shrink-0" />
-                    <span>{ex}</span>
-                  </li>
-                ))}
-              </motion.ul>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    );
-  };
 
   const isItems = [
     t({ sv: "Planering, ruttoptimering och daglig schemaläggning för fält.", en: "Planning, route optimization and daily field scheduling." }),
@@ -266,107 +146,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* INDUSTRIES */}
-      <section id="branscher-verksamheter" className="py-24 md:py-28 px-4 sm:px-6 border-t border-border scroll-mt-20">
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="max-w-2xl mb-10">
-            <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-primary mb-4 block">
-              {t({ sv: "Branscher", en: "Industries" })}
-            </span>
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-5">
-              {t({ sv: "Byggt för verksamheter med många stopp", en: "Built for operations with many stops" })}
-            </h2>
-            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              {t({
-                sv: "Traivo passar bäst där geografi, tid och kompetens måste pussla ihop varje dag. Här är branscherna där vi gör störst skillnad.",
-                en: "Traivo fits best where geography, time and skills have to fit together every day. Here are the industries where we make the biggest difference.",
-              })}
-            </p>
-          </motion.div>
-
-          <div aria-live="polite" className="mb-4 flex items-center gap-3 rounded-lg border border-primary/15 bg-primary/[0.04] px-4 py-3">
-            {(() => {
-              const selected = industries.find((i) => i.id === activeIndustry);
-              const Icon = selected?.icon;
-              return (
-                <>
-                  {Icon ? <Icon className="w-4 h-4 text-primary shrink-0" /> : <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />}
-                  <span className="text-xs text-muted-foreground">
-                    {t({ sv: "Visar:", en: "Showing:" })}{" "}
-                    <span className="text-foreground font-semibold">
-                      {selected ? selected.title : t({ sv: "Alla branscher", en: "All industries" })}
-                    </span>
-                  </span>
-                </>
-              );
-            })()}
-          </div>
-
-          <div className="flex flex-wrap gap-2 mb-6">
-            <button
-              onClick={() => setActiveIndustry(null)}
-              className={`px-4 py-2 rounded-full text-xs font-medium border transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                activeIndustry === null
-                  ? "bg-primary text-primary-foreground border-primary shadow-[0_0_0_3px_hsl(var(--primary)/0.15)]"
-                  : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-primary/[0.04]"
-              }`}
-            >
-              {t({ sv: "Alla branscher", en: "All industries" })}
-            </button>
-            {industries.map((ind) => {
-              const Icon = ind.icon;
-              const isActive = activeIndustry === ind.id;
-              return (
-                <button
-                  key={ind.id}
-                  onClick={() => setActiveIndustry(isActive ? null : ind.id)}
-                  aria-pressed={isActive}
-                  className={`relative inline-flex items-center gap-2 rounded-full text-xs font-medium border transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                    isActive
-                      ? "bg-primary text-primary-foreground border-primary shadow-[0_0_0_3px_hsl(var(--primary)/0.22)] scale-[1.04] pl-2 pr-4 py-2"
-                      : "border-primary/25 text-muted-foreground hover:border-primary/50 hover:text-foreground hover:bg-primary/[0.04] hover:scale-[1.02] px-4 py-2"
-                  }`}
-                >
-                  <span className={`flex items-center justify-center rounded-full transition-all ${isActive ? "w-7 h-7 bg-primary-foreground text-primary ring-2 ring-primary-foreground/30" : "w-5 h-5 bg-primary/10"}`}>
-                    <Icon className={`${isActive ? "w-4 h-4 text-primary" : "w-3 h-3 text-primary"}`} strokeWidth={isActive ? 2.5 : 2} />
-                  </span>
-                  <span className={isActive ? "font-semibold" : ""}>{ind.title}</span>
-                  {isActive && (
-                    <span className="ml-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-primary-foreground/25">
-                      <X className="w-2.5 h-2.5" strokeWidth={2.5} />
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-            {activeIndustry !== null && (
-              <button
-                onClick={() => setActiveIndustry(null)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                aria-label={t({ sv: "Återställ filter", en: "Reset filter" })}
-              >
-                <X className="w-3.5 h-3.5" />
-                {t({ sv: "Återställ", en: "Reset" })}
-              </button>
-            )}
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-3 mb-10">
-            {industries
-              .filter((ind) => activeIndustry === null || ind.id === activeIndustry)
-              .map((ind, i) => (
-                <IndustryCard key={ind.id} ind={ind} index={i} />
-              ))}
-          </div>
-
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-sm md:text-base text-foreground/80 max-w-2xl leading-relaxed">
-            {t({
-              sv: "Det som gör skillnad är kombinationen geografi och AI. Klustervalidering hindrar att jobb säljs där de inte kan utföras lönsamt. Ruttoptimering med riktiga vägdata sparar bränsle och timmar varje dag. Och beslutsstödet förklarar varför AI:n placerade jobbet just där – så planeraren behåller kontrollen.",
-              en: "What makes the difference is the combination of geography and AI. Cluster validation prevents jobs being sold where they can’t be done profitably. Route optimization with real road data saves fuel and hours every day. And the decision support explains why the AI placed a job where it did — so the planner stays in control.",
-            })}
-          </motion.p>
-        </div>
-      </section>
+      <UniqueSection />
 
       {/* CREDIBILITY */}
       <section className="py-24 md:py-28 px-4 sm:px-6 border-t border-border bg-noise relative">
