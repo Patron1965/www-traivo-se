@@ -12,6 +12,7 @@ import {
 
 import { useT, useLang } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
+import { industryBrainPrefill } from "@/lib/industry-brain";
 
 const BRAIN_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/brain`;
 
@@ -192,7 +193,9 @@ async function streamBrain({
 const Brain_Page = () => {
   const t = useT();
   const { lang } = useLang();
-  const [input, setInput] = useState("");
+  const location = useLocation();
+  const [input, setInput] = useState(() => industryBrainPrefill(location.search, lang));
+  const prefilledSearch = useRef(location.search);
   const [siteUrl, setSiteUrl] = useState("");
   const [showUrl, setShowUrl] = useState(false);
   const [siteReadStatus, setSiteReadStatus] = useState<"ok" | "failed" | "skipped" | null>(null);
@@ -205,7 +208,12 @@ const Brain_Page = () => {
   const [justFocused, setJustFocused] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const location = useLocation();
+  useEffect(() => {
+    if (prefilledSearch.current === location.search) return;
+    prefilledSearch.current = location.search;
+    const prefill = industryBrainPrefill(location.search, lang);
+    if (prefill) setInput(prefill);
+  }, [location.search, lang]);
 
   useEffect(() => {
     if (location.hash === "#brain-input") {

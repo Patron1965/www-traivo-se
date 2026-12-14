@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Trash2, Building2, Flame, Wrench, Store, Bug, DoorOpen, Landmark, ArrowRight } from "lucide-react";
 import { useT } from "@/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
+import { industryBrainLink } from "@/lib/industry-brain";
 
 type L = { sv: string; en: string };
 type Item = { icon: typeof Trash2; title: L; desc: L; challenge: L; how: L; result: L };
@@ -95,13 +96,14 @@ const IndustriesSection = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {items.map((it, i) => (
             <motion.div key={it.title.sv} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
+              <div className={`h-full flex flex-col rounded-xl border backdrop-blur-sm transition-colors ${
+                selected === i ? "border-primary/60 bg-primary/10" : "border-border bg-card/60 hover:border-primary/30"
+              }`}>
               <button
                 type="button"
                 onClick={() => setSelected(i)}
                 aria-pressed={selected === i}
-                className={`w-full h-full text-left rounded-xl border p-5 backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  selected === i ? "border-primary/60 bg-primary/10" : "border-border bg-card/60 hover:border-primary/30"
-                }`}
+                className="w-full flex-1 text-left rounded-xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">
                   <it.icon className="w-5 h-5 text-primary" />
@@ -109,6 +111,15 @@ const IndustriesSection = () => {
                 <h3 className="font-display font-semibold text-foreground mb-2">{t(it.title)}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{t(it.desc)}</p>
               </button>
+              <Link
+                to={industryBrainLink(t(it.title))}
+                aria-label={t({ sv: `Testa Hjärnan anonymt för ${it.title.sv}`, en: `Try the Brain anonymously for ${it.title.en}` })}
+                className="mx-5 mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {t({ sv: "Testa Hjärnan anonymt", en: "Try the Brain anonymously" })}
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+              </div>
             </motion.div>
           ))}
         </div>
