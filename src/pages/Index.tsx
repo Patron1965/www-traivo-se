@@ -6,7 +6,6 @@ import {
 import MondayHero from "@/components/MondayHero";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import IndustriesSection from "@/components/IndustriesSection";
-import UniqueSection from "@/components/UniqueSection";
 import ObjectControlSection from "@/components/ObjectControlSection";
 import TrustRow from "@/components/TrustRow";
 import { useT } from "@/i18n/LanguageContext";
@@ -44,6 +43,7 @@ const Index = () => {
       <MondayHero />
       <HowItWorksSection />
       <TrustRow />
+      <ObjectControlSection />
       <IndustriesSection />
 
       {/* IS / IS NOT */}
@@ -147,9 +147,6 @@ const Index = () => {
         </div>
       </section>
 
-      <ObjectControlSection />
-
-      <UniqueSection />
 
       {/* CREDIBILITY */}
       <section className="py-24 md:py-28 px-4 sm:px-6 border-t border-border bg-noise relative">

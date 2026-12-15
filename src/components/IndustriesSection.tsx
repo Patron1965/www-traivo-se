@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Trash2, Building2, Flame, Wrench, Store, Bug, DoorOpen, Landmark, ArrowRight } from "lucide-react";
+import { Trash2, Building2, Flame, Wrench, Store, Bug, DoorOpen, Landmark, ArrowRight, Brain } from "lucide-react";
 import { useT } from "@/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { industryBrainLink } from "@/lib/industry-brain";
@@ -150,8 +150,8 @@ const IndustriesSection = () => {
           </motion.div>
         </AnimatePresence>
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <p className="font-display font-semibold text-foreground"><span className="text-primary">TRAIVO</span>{t({ sv: " – Från kundens behov till företagets resultat.", en: " – From customer needs to business results." })}</p>
-          <Button asChild><Link to="/kontakt">{t({ sv: "Boka demo", en: "Book a demo" })} <ArrowRight className="w-4 h-4" /></Link></Button>
+          <p className="font-display font-semibold text-foreground">{t({ sv: "Nyfiken på hur Traivo löser ert krångligaste vardagsproblem?", en: "Curious how Traivo solves your trickiest everyday problem?" })}</p>
+          <Button asChild><Link to="/hjarna#brain-input"><Brain className="w-4 h-4" />{t({ sv: "Utmana Hjärnan anonymt", en: "Challenge the Brain anonymously" })} <ArrowRight className="w-4 h-4" /></Link></Button>
         </div>
       </div>
     </section>

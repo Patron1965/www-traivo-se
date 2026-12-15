@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FolderTree, ClipboardCheck, Smartphone, ArrowRight } from "lucide-react";
+import { FolderTree, ClipboardCheck, Smartphone, CalendarClock, MessageSquareOff, ArrowRight } from "lucide-react";
 import { useT } from "@/i18n/LanguageContext";
 import { Button } from "@/components/ui/button";
 
@@ -28,6 +28,19 @@ const pillars = [
       sv: "Teknikern ska göra jobbet, inte administrera en mobilapp. Traivo GO guidar utföraren genom exakt det som krävs på plats – foton, antal och avvikelser – i en sammanhängande tidskedja utan separata tidklockor. När stoppet är klart lämnas stafettpinnen direkt vidare till kontroll och Fortnox.",
       en: "The technician should do the job, not administer a mobile app. Traivo GO guides them through exactly what is needed on site – photos, quantities and deviations – in one continuous timeline with no separate time clocks. When the stop is done, the baton is passed straight on to review and Fortnox.",
     },
+  },
+];
+
+const extras = [
+  {
+    icon: CalendarClock,
+    title: { sv: "En levande vecka där resorna räknar om sig själva", en: "A living week where travel recalculates itself" },
+    text: { sv: "Planering, körtid och vila hänger ihop i en enda veckokalender. Flyttar ni ett stopp räknas resorna mellan hem, kunder och hotell om direkt – men det är alltid en människa som godkänner.", en: "Planning, driving time and rest fit together in one weekly calendar. Move a stop and travel between home, customers and hotel is recalculated instantly – but a person always approves." },
+  },
+  {
+    icon: MessageSquareOff,
+    title: { sv: "Färre samtal till kontoret – för kunden ser själv", en: "Fewer calls to the office – the customer can see for themselves" },
+    text: { sv: "I er egen webbaserade kundportal med er logga och era färger ser kunden kommande besök, kvitton och bildbevis. Samtidigt landar ett färdigt fakturaunderlag redo för Fortnox.", en: "In your own web-based customer portal with your logo and colors, the customer sees upcoming visits, receipts and photo proof. Meanwhile a finished invoice basis lands ready for Fortnox." },
   },
 ];
 
@@ -71,6 +84,27 @@ const ObjectControlSection = () => {
               </div>
               <h3 className="font-display text-lg font-semibold text-foreground mb-3">{t(p.title)}</h3>
               <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">{t(p.text)}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4 md:gap-6 mt-4 md:mt-6">
+          {extras.map((p, i) => (
+            <motion.div
+              key={p.title.sv}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.06 }}
+              className="rounded-xl border border-border bg-card/60 backdrop-blur-sm p-6 md:p-7 flex gap-4"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                <p.icon className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-foreground mb-2">{t(p.title)}</h3>
+                <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">{t(p.text)}</p>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -5,3 +5,4 @@
 - [x] Lägg till trygghetsrad på startsidan: datalagring inom EU, krypterad trafik, PUB-avtal ingår.
 - [x] Koppla alla åtta branschkort till Hjärnan med förifylld bransch och kontrollera svenska, engelska och mobil.
 - [x] Ny sektion på startsidan: kontroll på objekt och uppgifter före ruttoptimering (tre pelare, callout, CTA).
+- [x] Flytta upp kärnbudskapet, slå ihop med 'Det som skiljer Traivo' och ha taglinen på ett ställe (raden under branschkorten leder till Hjärnan).
