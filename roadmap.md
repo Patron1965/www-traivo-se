@@ -4,3 +4,4 @@
 - [x] Lyft fram Öppna Hjärnan högst upp och kontrollera dator, mobil och engelska.
 - [x] Lägg till trygghetsrad på startsidan: datalagring inom EU, krypterad trafik, PUB-avtal ingår.
 - [x] Koppla alla åtta branschkort till Hjärnan med förifylld bransch och kontrollera svenska, engelska och mobil.
+- [x] Ny sektion på startsidan: kontroll på objekt och uppgifter före ruttoptimering (tre pelare, callout, CTA).

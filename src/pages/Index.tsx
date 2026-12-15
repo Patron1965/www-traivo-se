@@ -7,6 +7,7 @@ import MondayHero from "@/components/MondayHero";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import UniqueSection from "@/components/UniqueSection";
+import ObjectControlSection from "@/components/ObjectControlSection";
 import TrustRow from "@/components/TrustRow";
 import { useT } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
@@ -145,6 +146,8 @@ const Index = () => {
           </motion.div>
         </div>
       </section>
+
+      <ObjectControlSection />
 
       <UniqueSection />
 
