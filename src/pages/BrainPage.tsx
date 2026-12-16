@@ -106,7 +106,6 @@ async function streamBrain({
   messages,
   language,
   siteUrl,
-  conversationId,
   onDelta,
   onDone,
   onError,
@@ -115,7 +114,6 @@ async function streamBrain({
   messages: Msg[];
   language: "sv" | "en";
   siteUrl?: string;
-  conversationId: string;
   onDelta: (text: string) => void;
   onDone: () => void;
   onError: (msg: string) => void;
@@ -127,7 +125,7 @@ async function streamBrain({
       "Content-Type": "application/json",
       Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
     },
-    body: JSON.stringify({ messages, language, siteUrl, conversationId }),
+    body: JSON.stringify({ messages, language, siteUrl }),
   });
 
   if (!resp.ok) {
@@ -199,7 +197,6 @@ const Brain_Page = () => {
   const location = useLocation();
   const [input, setInput] = useState(() => industryBrainPrefill(location.search, lang));
   const prefilledSearch = useRef(location.search);
-  const conversationId = useRef<string>(crypto.randomUUID());
   const [siteUrl, setSiteUrl] = useState("");
   const [showUrl, setShowUrl] = useState(false);
   const [siteReadStatus, setSiteReadStatus] = useState<"ok" | "failed" | "skipped" | null>(null);
@@ -279,7 +276,6 @@ const Brain_Page = () => {
         messages: allMessages,
         language: lang,
         siteUrl: siteUrl.trim() || undefined,
-        conversationId: conversationId.current,
         onSiteRead: (status) => setSiteReadStatus(status),
         onDelta: (chunk) => {
           assistantSoFar += chunk;
@@ -323,7 +319,6 @@ const Brain_Page = () => {
   };
 
   const handleReset = () => {
-    conversationId.current = crypto.randomUUID();
     setInput("");
     setMessages([]);
     setFollowUp("");
@@ -538,8 +533,8 @@ const Brain_Page = () => {
                   </div>
                   <p className="mt-2 text-[10px] text-muted-foreground/70 leading-relaxed">
                     {t({
-                      sv: "Vi läser publika sidor en gång för att förstå er bättre. Adressen sparas tillsammans med samtalet.",
-                      en: "We read public pages once to understand you better. The address is saved together with the conversation.",
+                      sv: "Vi läser publika sidor en gång för att förstå er bättre. Adressen och samtalet sparas inte hos Traivo.",
+                      en: "We read public pages once to understand you better. The address and conversation are not stored at Traivo.",
                     })}
                   </p>
                   {siteReadStatus === "ok" && (
@@ -813,8 +808,8 @@ const Brain_Page = () => {
             </div>
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
               {t({
-                sv: "Ni är anonyma – men det ni skriver sparas.",
-                en: "You stay anonymous – but what you write is saved.",
+                sv: "Anonym på riktigt – inte bara på pappret.",
+                en: "Truly anonymous – not just on paper.",
               })}
             </h2>
             <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
@@ -837,26 +832,26 @@ const Brain_Page = () => {
               },
               {
                 icon: Database,
-                title: { sv: "Det här sparas", en: "What we save" },
+                title: { sv: "Innehållet sparas inte", en: "Your content is not stored" },
                 body: {
-                  sv: "Samtalet med Hjärnan, en eventuell webbadress samt objekt, adresser och ruttförslag du lägger in. Vi sparar inte din IP-adress eller var du befinner dig.",
-                  en: "The conversation with the Brain, any website address, and the objects, addresses and route suggestions you add. We do not save your IP address or where you are.",
+                  sv: "Traivo sparar inte samtalet, webbadressen eller de objekt, adresser och ruttförslag du lägger in. De används för att hjälpa dig under besöket.",
+                  en: "Traivo does not store your conversation, website address, objects, addresses or route suggestions. They are used to help you during your visit.",
                 },
               },
               {
                 icon: FileText,
-                title: { sv: "Därför sparar vi", en: "Why we save it" },
+                title: { sv: "Så används uppgifterna", en: "How your information is used" },
                 body: {
-                  sv: "Traivo läser det besökare lämnar för att förstå vilka problem fältverksamheter har och göra Hjärnan bättre. Texten används inte för att träna AI-modeller.",
-                  en: "Traivo reads what visitors leave to understand the problems field operations have and to improve the Brain. The text is not used to train AI models.",
+                  sv: "Din beskrivning skickas till AI-tjänsten för att svara dig. Om du använder kartan skickas adresserna till Google Maps för att hitta platser och beräkna rutten.",
+                  en: "Your description is sent to the AI service to answer you. If you use the map, addresses are sent to Google Maps to find locations and calculate the route.",
                 },
               },
               {
                 icon: Clock,
-                title: { sv: "Skriv inte personuppgifter", en: "Don't include personal data" },
+                title: { sv: "Bara under besöket", en: "Only during your visit" },
                 body: {
-                  sv: "Eftersom det sparas: skriv inte namn, telefonnummer eller personnummer på kunder eller anställda. Beskriv hellre objekt och adresser.",
-                  en: "Because it is saved: don't write names, phone numbers or personal ID numbers of customers or staff. Describe objects and addresses instead.",
+                  sv: "Samtalet och kartresultatet finns bara kvar på sidan under besöket. Ladda om sidan för att börja om. Skriv inte känsliga personuppgifter om kunder eller anställda.",
+                  en: "The conversation and map result remain on the page only during your visit. Reload the page to start over. Do not include sensitive personal data about customers or staff.",
                 },
               },
               {

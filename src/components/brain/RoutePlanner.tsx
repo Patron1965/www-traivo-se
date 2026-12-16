@@ -187,8 +187,8 @@ const RoutePlanner = ({ onAskBrain }: { onAskBrain: (text: string) => void }) =>
 
           <p className="text-xs text-muted-foreground leading-relaxed">
             {t({
-              sv: "Adresserna skickas till Google Maps för att hitta platserna och räkna ut rutten. Det ni lämnar här sparas hos Traivo, men kopplas inte till namn eller kontaktuppgifter.",
-              en: "The addresses are sent to Google Maps to find the places and calculate the route. What you enter here is saved by Traivo, but not linked to any name or contact details.",
+              sv: "Adresserna skickas till Google Maps för att hitta platserna och räkna ut rutten. Objekt, adresser och ruttförslag sparas inte hos Traivo och finns bara kvar på sidan under besöket.",
+              en: "The addresses are sent to Google Maps to find the places and calculate the route. Objects, addresses and route suggestions are not stored at Traivo and remain on the page only during your visit.",
             })}
           </p>
         </form>

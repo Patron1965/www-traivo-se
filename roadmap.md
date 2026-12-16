@@ -10,5 +10,6 @@
 # Hjärnan – egna objekt och rutter
 
 - [x] Besökaren klistrar in eller laddar upp sina objekt och adresser och får dem på karta med ruttförslag.
-- [x] Spara det besökaren lämnar i Hjärnan (beskrivningar, objekt och rutter) så Traivo kan se det.
-- [x] Skriv om texterna om anonymitet och dataskydd så de stämmer med att uppgifterna sparas.
+- [x] Stoppa sparandet av samtal, webbadresser, objekt och rutter; behåll kartan.
+- [x] Återställ anonymitetstexterna och kontrollera svenska/engelska samt sparanderegeln.
+- [x] Behåll tidigare sparade uppgifter enligt ägarens val; ingen historik raderas.

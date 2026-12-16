@@ -164,16 +164,6 @@ Deno.serve(async (req) => {
       }
     }
 
-    const admin = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const { error: saveError } = await admin.from("brain_route_requests").insert({
-      visitor_id: userData.user.id,
-      language,
-      start_address: start ?? null,
-      objects,
-      result,
-    });
-    if (saveError) console.error("save brain_route_requests failed", saveError);
-
     return json(result);
   } catch (e) {
     if (e instanceof GatewayError) {
