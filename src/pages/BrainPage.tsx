@@ -13,6 +13,7 @@ import {
 import { useT, useLang } from "@/i18n/LanguageContext";
 import SEO from "@/components/SEO";
 import { industryBrainPrefill } from "@/lib/industry-brain";
+import RoutePlanner from "@/components/brain/RoutePlanner";
 
 const BRAIN_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/brain`;
 
@@ -105,6 +106,7 @@ async function streamBrain({
   messages,
   language,
   siteUrl,
+  conversationId,
   onDelta,
   onDone,
   onError,
@@ -113,6 +115,7 @@ async function streamBrain({
   messages: Msg[];
   language: "sv" | "en";
   siteUrl?: string;
+  conversationId: string;
   onDelta: (text: string) => void;
   onDone: () => void;
   onError: (msg: string) => void;
@@ -124,7 +127,7 @@ async function streamBrain({
       "Content-Type": "application/json",
       Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
     },
-    body: JSON.stringify({ messages, language, siteUrl }),
+    body: JSON.stringify({ messages, language, siteUrl, conversationId }),
   });
 
   if (!resp.ok) {
@@ -196,6 +199,7 @@ const Brain_Page = () => {
   const location = useLocation();
   const [input, setInput] = useState(() => industryBrainPrefill(location.search, lang));
   const prefilledSearch = useRef(location.search);
+  const conversationId = useRef<string>(crypto.randomUUID());
   const [siteUrl, setSiteUrl] = useState("");
   const [showUrl, setShowUrl] = useState(false);
   const [siteReadStatus, setSiteReadStatus] = useState<"ok" | "failed" | "skipped" | null>(null);
@@ -275,6 +279,7 @@ const Brain_Page = () => {
         messages: allMessages,
         language: lang,
         siteUrl: siteUrl.trim() || undefined,
+        conversationId: conversationId.current,
         onSiteRead: (status) => setSiteReadStatus(status),
         onDelta: (chunk) => {
           assistantSoFar += chunk;
@@ -305,7 +310,20 @@ const Brain_Page = () => {
     textareaRef.current?.focus();
   };
 
+  const handleAskBrainAboutRoute = (text: string) => {
+    if (messages.length > 0) {
+      setFollowUp(text);
+      followUpRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      followUpRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    setInput(text);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    textareaRef.current?.focus({ preventScroll: true });
+  };
+
   const handleReset = () => {
+    conversationId.current = crypto.randomUUID();
     setInput("");
     setMessages([]);
     setFollowUp("");
@@ -362,8 +380,8 @@ const Brain_Page = () => {
             className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed"
           >
             {t({
-              sv: "Berätta hur ni jobbar idag – utan att lämna namn, e-post eller företag. Hjärnan föreslår vilka delar av Traivo som skulle göra skillnad, eller säger ärligt om vi inte är rätt för er.",
-              en: "Tell us how you work today – without leaving name, email or company. The Brain suggests which parts of Traivo would make a difference, or honestly says if we're not right for you.",
+              sv: "Berätta hur ni jobbar idag – utan att lämna namn, e-post eller företag. Hjärnan föreslår vilka delar av Traivo som skulle göra skillnad, eller säger ärligt om vi inte är rätt för er. Ni kan också lägga in era egna objekt och se dem på kartan med ett ruttförslag.",
+              en: "Tell us how you work today – without leaving name, email or company. The Brain suggests which parts of Traivo would make a difference, or honestly says if we're not right for you. You can also add your own objects and see them on the map with a suggested route.",
             })}
           </motion.p>
 
@@ -371,8 +389,15 @@ const Brain_Page = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="mt-6 flex justify-center"
+            className="mt-6 flex flex-wrap justify-center gap-3"
           >
+            <a
+              href="#egna-objekt"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary/30 bg-card/40 text-sm font-medium text-foreground hover:text-primary hover:border-primary/50 hover:bg-card/60 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <MapPin className="w-4 h-4 text-primary" strokeWidth={2.5} />
+              {t({ sv: "Lägg in era objekt på kartan", en: "Put your objects on the map" })}
+            </a>
             <Link
               to="/traivo-one"
               className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary/30 bg-card/40 text-sm font-medium text-foreground hover:text-primary hover:border-primary/50 hover:bg-card/60 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -513,8 +538,8 @@ const Brain_Page = () => {
                   </div>
                   <p className="mt-2 text-[10px] text-muted-foreground/70 leading-relaxed">
                     {t({
-                      sv: "Vi läser publika sidor en gång för att förstå er bättre. Ingenting sparas.",
-                      en: "We read public pages once to understand you better. Nothing is stored.",
+                      sv: "Vi läser publika sidor en gång för att förstå er bättre. Adressen sparas tillsammans med samtalet.",
+                      en: "We read public pages once to understand you better. The address is saved together with the conversation.",
                     })}
                   </p>
                   {siteReadStatus === "ok" && (
@@ -767,6 +792,8 @@ const Brain_Page = () => {
         </div>
       </section>
 
+      <RoutePlanner onAskBrain={handleAskBrainAboutRoute} />
+
       {/* Anonymity & data protection */}
       <section className="relative px-4 sm:px-6 py-16 bg-noise border-t border-border/40">
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.06] pointer-events-none" />
@@ -786,14 +813,14 @@ const Brain_Page = () => {
             </div>
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
               {t({
-                sv: "Anonymt på riktigt – inte bara på pappret.",
-                en: "Truly anonymous – not just on paper.",
+                sv: "Ni är anonyma – men det ni skriver sparas.",
+                en: "You stay anonymous – but what you write is saved.",
               })}
             </h2>
             <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
               {t({
-                sv: "Du ska kunna utforska Hjärnan i lugn och ro, utan att riskera mejlflöde eller säljsamtal i efterhand. Här är exakt vad som händer – och inte händer – när du skriver något.",
-                en: "You should be able to explore the Brain calmly, without risking email blasts or sales calls afterwards. Here is exactly what happens – and what doesn't – when you type something.",
+                sv: "Du ska kunna utforska Hjärnan i lugn och ro, utan att riskera mejlflöde eller säljsamtal i efterhand. Här är exakt vad som händer med det du skriver och laddar upp.",
+                en: "You should be able to explore the Brain calmly, without risking email blasts or sales calls afterwards. Here is exactly what happens to what you write and upload.",
               })}
             </p>
           </motion.div>
@@ -810,26 +837,26 @@ const Brain_Page = () => {
               },
               {
                 icon: Database,
-                title: { sv: "Det här loggas", en: "What we log" },
+                title: { sv: "Det här sparas", en: "What we save" },
                 body: {
-                  sv: "Endast anonym, aggregerad statistik (t.ex. antal frågor och vilka exempel som klickas) för att förbättra tjänsten. Ingen IP-adress, ingen geolokalisering, inga cookies som identifierar dig.",
-                  en: "Only anonymous, aggregated statistics (e.g. number of questions and which examples are clicked) to improve the service. No IP address, no geolocation, no cookies that identify you.",
+                  sv: "Samtalet med Hjärnan, en eventuell webbadress samt objekt, adresser och ruttförslag du lägger in. Vi sparar inte din IP-adress eller var du befinner dig.",
+                  en: "The conversation with the Brain, any website address, and the objects, addresses and route suggestions you add. We do not save your IP address or where you are.",
                 },
               },
               {
                 icon: FileText,
-                title: { sv: "Din text sparas inte", en: "Your text is not stored" },
+                title: { sv: "Därför sparar vi", en: "Why we save it" },
                 body: {
-                  sv: "Verksamhetsbeskrivningen skickas till AI-modellen för att svara dig – och slängs sedan. Den lagras inte i någon databas och används inte för att träna modeller.",
-                  en: "Your description is sent to the AI model to answer you – and then discarded. It is not stored in any database and is not used to train models.",
+                  sv: "Traivo läser det besökare lämnar för att förstå vilka problem fältverksamheter har och göra Hjärnan bättre. Texten används inte för att träna AI-modeller.",
+                  en: "Traivo reads what visitors leave to understand the problems field operations have and to improve the Brain. The text is not used to train AI models.",
                 },
               },
               {
                 icon: Clock,
-                title: { sv: "Ingen lagringstid att oroa sig för", en: "No retention to worry about" },
+                title: { sv: "Skriv inte personuppgifter", en: "Don't include personal data" },
                 body: {
-                  sv: "Eftersom inget kopplas till dig finns inget att radera. Stänger du fliken är samtalet borta. Vill du börja om räcker det att ladda om sidan.",
-                  en: "Because nothing is linked to you, there is nothing to delete. Close the tab and the conversation is gone. Reload the page to start over.",
+                  sv: "Eftersom det sparas: skriv inte namn, telefonnummer eller personnummer på kunder eller anställda. Beskriv hellre objekt och adresser.",
+                  en: "Because it is saved: don't write names, phone numbers or personal ID numbers of customers or staff. Describe objects and addresses instead.",
                 },
               },
               {
@@ -885,8 +912,8 @@ const Brain_Page = () => {
             className="text-[11px] text-muted-foreground/80 text-center mt-6 leading-relaxed"
           >
             {t({
-              sv: "Frågor om hur vi hanterar data? Skriv till oss – då först får vi din e-post, och bara den.",
-              en: "Questions about how we handle data? Write to us – only then do we get your email, and nothing else.",
+              sv: "Frågor om hur vi hanterar data, eller vill du att vi tar bort något du skrivit? Mejla info@traivo.se och beskriv vad det gällde.",
+              en: "Questions about how we handle data, or want us to remove something you wrote? Email info@traivo.se and describe what it was about.",
             })}
           </motion.p>
 
@@ -909,8 +936,8 @@ const Brain_Page = () => {
 
             <p className="text-xs text-muted-foreground leading-relaxed mb-5">
               {t({
-                sv: "Vi vill vara raka: Hjärnan-sidan använder inga marknadsförings- eller analyscookies. Inga tredjepartstjänster (Google Analytics, Meta Pixel, Hotjar eller liknande) körs här. Det finns inget banner-godkännande att klicka bort eftersom det inte finns något att godkänna.",
-                en: "Let's be straight: the Brain page uses no marketing or analytics cookies. No third-party services (Google Analytics, Meta Pixel, Hotjar or similar) run here. There is no consent banner to dismiss because there is nothing to consent to.",
+                sv: "Vi vill vara raka: Hjärnan-sidan använder inga marknadsförings- eller analyscookies, och ingen Google Analytics, Meta Pixel, Hotjar eller liknande. Den enda tredjepartstjänsten är Google Maps, som laddas först när du själv lägger in objekt på kartan.",
+                en: "Let's be straight: the Brain page uses no marketing or analytics cookies, and no Google Analytics, Meta Pixel, Hotjar or similar. The only third-party service is Google Maps, which loads only when you add objects to the map yourself.",
               })}
             </p>
 
@@ -940,6 +967,17 @@ const Brain_Page = () => {
                   optOut: {
                     sv: "Avstå: använd inte djupanalys-knappen, eller stäng fliken.",
                     en: "Opt out: don't use the deep analysis button, or close the tab.",
+                  },
+                },
+                {
+                  name: { sv: "Kart-sessionsnyckel (localStorage)", en: "Map session key (localStorage)" },
+                  detail: {
+                    sv: "Endast om du använder kartan – en anonym nyckel som visar att förfrågan kommer från en webbläsare, så kartfunktionen inte kan missbrukas. Den innehåller inga personuppgifter.",
+                    en: "Only if you use the map – an anonymous key showing the request comes from a browser, so the map feature cannot be abused. It contains no personal data.",
+                  },
+                  optOut: {
+                    sv: "Avstå: använd inte kartan, eller rensa webbplatsdata för traivo.se.",
+                    en: "Opt out: don't use the map, or clear site data for traivo.se.",
                   },
                 },
                 {

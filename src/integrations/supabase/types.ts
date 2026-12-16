@@ -14,6 +14,65 @@ export type Database = {
   }
   public: {
     Tables: {
+      brain_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          language: string
+          messages: NonNullable<Json>
+          site_url: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          language?: string
+          messages?: NonNullable<Json>
+          site_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string
+          messages?: NonNullable<Json>
+          site_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      brain_route_requests: {
+        Row: {
+          created_at: string
+          id: string
+          language: string
+          objects: NonNullable<Json>
+          result: Json | null
+          start_address: string | null
+          visitor_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          language?: string
+          objects?: NonNullable<Json>
+          result?: Json | null
+          start_address?: string | null
+          visitor_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string
+          objects?: NonNullable<Json>
+          result?: Json | null
+          start_address?: string | null
+          visitor_id?: string | null
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           company: string
@@ -24,6 +83,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -68,6 +128,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid_cents?: number | null
           business_description: string

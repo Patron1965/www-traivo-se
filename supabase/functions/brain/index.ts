@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -48,7 +49,7 @@ I ditt FÖRSTA svar MÅSTE du följa denna struktur (markdown):
 ## Så analyserade vi din URL
 **Inkludera ENDAST denna sektion om en webbplats har lästs in (se systemkontext "Kontext från besökarens webbplats").** Skriv den exakt så här (markdown), så kunden förstår att svaret baseras på just deras sajt:
 
-> Vi läste in **{fullständig URL}** en gång (inget sparas) och plockade ut titel, beskrivning och huvudtext för att förstå er verksamhet. Resten av svaret nedan utgår från det vi såg där – kombinerat med det du själv skrivit.
+> Vi läste in **{fullständig URL}** en gång (det sparas tillsammans med samtalet) och plockade ut titel, beskrivning och huvudtext för att förstå er verksamhet. Resten av svaret nedan utgår från det vi såg där – kombinerat med det du själv skrivit.
 
 - **Sida vi tittade på:** fullständig URL/domän som analyserats
 - **Det här såg vi:** punktlista med 2–3 konkreta detaljer från innehållet (t.ex. tjänster, bransch, ort, målgrupp, specifika formuleringar) – inte gissningar.
@@ -119,7 +120,7 @@ In your FIRST reply you MUST follow this structure (markdown):
 ## How we analyzed your URL
 **Include this section ONLY if a website has been loaded (see system context "Context from the visitor's website").** Write it exactly like this (markdown), so the customer understands the answer is based on their actual site:
 
-> We loaded **{full URL}** once (nothing stored) and pulled out the title, description and main text to understand your business. The rest of the answer below is based on what we saw there – combined with what you wrote yourself.
+> We loaded **{full URL}** once (saved together with this conversation) and pulled out the title, description and main text to understand your business. The rest of the answer below is based on what we saw there – combined with what you wrote yourself.
 
 - **Page we looked at:** full URL/domain analyzed
 - **What we saw:** bullet list with 2–3 concrete details from the content (e.g. services, industry, location, audience, specific phrasing) – not guesses.
@@ -246,8 +247,8 @@ async function fetchSiteContext(rawUrl: string, lang: "sv" | "en"): Promise<stri
     if (!title && !desc && !body) return null;
 
     const header = lang === "en"
-      ? "## Context from the visitor's website (read once, not stored)"
-      : "## Kontext från besökarens webbplats (läst en gång, ej sparad)";
+      ? "## Context from the visitor's website (read once)"
+      : "## Kontext från besökarens webbplats (läst en gång)";
     const labels = lang === "en"
       ? { url: "URL", title: "Title", desc: "Description", body: "Excerpt" }
       : { url: "URL", title: "Titel", desc: "Beskrivning", body: "Utdrag" };
@@ -264,13 +265,58 @@ async function fetchSiteContext(rawUrl: string, lang: "sv" | "en"): Promise<stri
   }
 }
 
+// Sparar hela samtalet (besökarens text + Hjärnans svar) så Traivo kan se vad besökare lämnat.
+async function saveConversation(
+  stream: ReadableStream<Uint8Array>,
+  id: string,
+  lang: "sv" | "en",
+  siteUrl: string | null,
+  messages: { role: string; content: string }[],
+) {
+  try {
+    const reader = stream.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let reply = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let nl: number;
+      while ((nl = buffer.indexOf("\n")) !== -1) {
+        const line = buffer.slice(0, nl).trim();
+        buffer = buffer.slice(nl + 1);
+        if (!line.startsWith("data: ")) continue;
+        const payload = line.slice(6).trim();
+        if (payload === "[DONE]") continue;
+        try {
+          const c = JSON.parse(payload).choices?.[0]?.delta?.content;
+          if (typeof c === "string") reply += c;
+        } catch { /* partial line */ }
+      }
+    }
+    const all = [...messages, { role: "assistant", content: reply }];
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { error } = await admin.from("brain_conversations").upsert({
+      id,
+      language: lang,
+      site_url: siteUrl && siteUrl.trim() ? siteUrl.trim() : null,
+      messages: all,
+      updated_at: new Date().toISOString(),
+    });
+    if (error) console.error("save brain_conversations failed", error);
+  } catch (e) {
+    console.error("saveConversation failed", e);
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { messages, language, siteUrl } = await req.json();
+    const { messages, language, siteUrl, conversationId } = await req.json();
 
     if (!messages || !Array.isArray(messages)) {
       return new Response(
@@ -367,7 +413,18 @@ serve(async (req) => {
       );
     }
 
-    return new Response(response.body, {
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    let clientBody: ReadableStream<Uint8Array> | null = response.body;
+    if (response.body && typeof conversationId === "string" && UUID_RE.test(conversationId)) {
+      const [forClient, forStore] = response.body.tee();
+      clientBody = forClient;
+      const store = saveConversation(forStore, conversationId, lang, typeof siteUrl === "string" ? siteUrl.slice(0, 500) : null, messages);
+      // deno-lint-ignore no-explicit-any
+      const rt = (globalThis as any).EdgeRuntime;
+      if (rt?.waitUntil) rt.waitUntil(store); else store.catch(() => {});
+    }
+
+    return new Response(clientBody, {
       headers: {
         ...corsHeaders,
         "Content-Type": "text/event-stream",

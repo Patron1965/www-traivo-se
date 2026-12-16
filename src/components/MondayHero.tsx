@@ -111,8 +111,8 @@ const MondayHero = () => {
               <Lock className="w-3.5 h-3.5" />
               <span>
                 {t({
-                  sv: "Inget loggas · Inga säljsamtal · Helt anonymt",
-                  en: "Nothing logged · No sales calls · Fully anonymous",
+                  sv: "Inga personuppgifter · Inga säljsamtal · Anonymt",
+                  en: "No personal data · No sales calls · Anonymous",
                 })}
               </span>
             </div>
