@@ -1,25 +1,21 @@
 project_id = "getqyueldupqxrfillcu"
 
-[functions.create-deep-analysis-checkout]
-verify_jwt = false
-
-[functions.payments-webhook]
-verify_jwt = false
-
-[functions.generate-deep-analysis]
-verify_jwt = false
-
-[functions.get-deep-analysis]
-verify_jwt = false
-
-[functions.setup-deep-analysis-product]
-verify_jwt = false
-
-[functions.get-stripe-golive-status]
-verify_jwt = false
-
-[functions.check-domain-status]
-verify_jwt = false
-
-[functions.gsc-verify]
-verify_jwt = false
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.check-domain-status]
+    verify_jwt = false
+  [functions.create-deep-analysis-checkout]
+    verify_jwt = false
+  [functions.generate-deep-analysis]
+    verify_jwt = false
+  [functions.get-deep-analysis]
+    verify_jwt = false
+  [functions.get-stripe-golive-status]
+    verify_jwt = false
+  [functions.gsc-verify]
+    verify_jwt = false
+  [functions.payments-webhook]
+    verify_jwt = false
+  [functions.setup-deep-analysis-product]
+    verify_jwt = false
