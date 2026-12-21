@@ -57,6 +57,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Bakgrundsfärgen ligger på html, så att fasta toningar bakom innehållet (-z-10) syns */
+  body {
+    background-color: transparent;
+  }
+
   /* Prevent long unbreakable strings (URLs, emails) from causing horizontal scroll */
   p, h1, h2, h3, h4, h5, h6, span, a, li {
     overflow-wrap: break-word;

@@ -32,7 +32,7 @@ const MondayHero = () => {
     <section className="relative overflow-hidden bg-noise px-4 sm:px-6 pt-12 pb-12 md:pt-16 md:pb-16">
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_42%_at_50%_42%,hsl(var(--primary)/0.18),transparent_100%)]"
+        className="fixed inset-0 -z-10 pointer-events-none bg-[radial-gradient(ellipse_70%_42%_at_50%_42%,hsl(var(--primary)/0.18),transparent_100%)]"
       />
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
 
