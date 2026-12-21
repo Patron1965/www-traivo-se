@@ -13,3 +13,9 @@
 - [x] Stoppa sparandet av samtal, webbadresser, objekt och rutter; behåll kartan.
 - [x] Återställ anonymitetstexterna och kontrollera svenska/engelska samt sparanderegeln.
 - [x] Behåll tidigare sparade uppgifter enligt ägarens val; ingen historik raderas.
+
+# Kontaktformulär
+
+- [x] Kontrollera att notify.traivo.se är verifierad efter Loopias NS-ändring.
+- [x] Koppla formulärets meddelanden till info@traivo.se med sparad kopia.
+- [x] Testa formuläret, kontrollera utskicket och ta bort testkopian.

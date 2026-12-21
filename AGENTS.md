@@ -6,3 +6,4 @@
 - Object-list parsing, polyline decoding and route-savings math live in `src/lib/route-objects.ts` with tests beside it.
 
 - Email uses Lovable managed sending; keep the signed auth hook named `auth-email-hook` and use `@lovable.dev/email-js` 0.17.0 or newer, without queues or cron, because managed delivery owns dispatch and retries.
+- Contact submissions go through `submit-contact`, which validates and stores before sending a fixed notification; never accept a recipient or template from the browser, to prevent arbitrary email sending.

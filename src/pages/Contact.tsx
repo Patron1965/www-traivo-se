@@ -33,21 +33,29 @@ const Contact = () => {
       message: String(formData.get("message") ?? "").trim() || null,
     };
 
-    if (!payload.name || !payload.company || !payload.email) {
+    if (payload.name.length < 2 || payload.name.length > 100 || payload.company.length < 2 || payload.company.length > 200 || payload.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || (payload.phone?.length ?? 0) > 40 || (payload.message?.length ?? 0) > 5000) {
       toast({
         title: t({ sv: "Fyll i obligatoriska fält", en: "Please fill in required fields" }),
-        description: t({ sv: "Namn, företag och e-post behövs.", en: "Name, company and email are required." }),
+        description: t({ sv: "Ange namn och företag med minst två tecken samt en giltig e-postadress. Kontrollera att fälten inte är för långa.", en: "Enter a name and company with at least two characters and a valid email address. Check that the fields are not too long." }),
         variant: "destructive",
       });
       return;
     }
 
     setSubmitting(true);
-    const { error } = await supabase.from("contact_submissions").insert(payload);
-    setSubmitting(false);
+    let error: unknown;
+    let result: { saved?: boolean; emailSent?: boolean } | null = null;
+    try {
+      const response = await supabase.functions.invoke("submit-contact", { body: payload });
+      error = response.error;
+      result = response.data;
+    } catch (caught) {
+      error = caught;
+    } finally {
+      setSubmitting(false);
+    }
 
-    if (error) {
-      console.error("Contact submission failed:", error);
+    if (error || !result?.saved) {
       toast({
         title: t({ sv: "Något gick fel", en: "Something went wrong" }),
         description: t({ sv: "Försök igen om en stund eller mejla info@traivo.se.", en: "Please try again shortly or email info@traivo.se." }),
@@ -144,26 +152,26 @@ const Contact = () => {
                   <label htmlFor="name" className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5 block">
                     {t({ sv: "Namn", en: "Name" })}
                   </label>
-                  <Input id="name" name="name" placeholder={t({ sv: "Anna Andersson", en: "Anna Andersson" })} required minLength={2} className="bg-secondary/30 border-border text-base md:text-sm" />
+                  <Input id="name" name="name" placeholder={t({ sv: "Anna Andersson", en: "Anna Andersson" })} required minLength={2} maxLength={100} className="bg-secondary/30 border-border text-base md:text-sm" />
                 </div>
                 <div>
                   <label htmlFor="company" className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5 block">
                     {t({ sv: "Företag", en: "Company" })}
                   </label>
-                  <Input id="company" name="company" placeholder={t({ sv: "Ert företag", en: "Your company" })} required minLength={2} className="bg-secondary/30 border-border text-base md:text-sm" />
+                  <Input id="company" name="company" placeholder={t({ sv: "Ert företag", en: "Your company" })} required minLength={2} maxLength={200} className="bg-secondary/30 border-border text-base md:text-sm" />
                 </div>
               </div>
               <div>
                 <label htmlFor="email" className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5 block">
                   {t({ sv: "E-post", en: "Email" })}
                 </label>
-                <Input id="email" name="email" type="email" placeholder="anna@foretaget.se" required className="bg-secondary/30 border-border text-base md:text-sm" />
+                <Input id="email" name="email" type="email" placeholder="anna@foretaget.se" required maxLength={254} className="bg-secondary/30 border-border text-base md:text-sm" />
               </div>
               <div>
                 <label htmlFor="phone" className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5 block">
                   {t({ sv: "Telefon (valfritt)", en: "Phone (optional)" })}
                 </label>
-                <Input id="phone" name="phone" type="tel" placeholder="070-123 45 67" className="bg-secondary/30 border-border text-base md:text-sm" />
+                <Input id="phone" name="phone" type="tel" placeholder="070-123 45 67" maxLength={40} className="bg-secondary/30 border-border text-base md:text-sm" />
               </div>
               <div>
                 <label htmlFor="message" className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground mb-1.5 block">

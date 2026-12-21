@@ -19,3 +19,7 @@ project_id = "getqyueldupqxrfillcu"
     verify_jwt = false
   [functions.setup-deep-analysis-product]
     verify_jwt = false
+  [functions.submit-contact]
+    verify_jwt = false
+  [functions.preview-transactional-email]
+    verify_jwt = false
