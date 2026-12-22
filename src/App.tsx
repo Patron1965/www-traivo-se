@@ -9,6 +9,7 @@ import TraivoOne from "./pages/TraivoOne";
 import TraivoGo from "./pages/TraivoGo";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
+import KinabCase from "./pages/KinabCase";
 import Contact from "./pages/Contact";
 import BrainPage from "./pages/BrainPage";
 import DeepAnalysisCheckout from "./pages/DeepAnalysisCheckout";
@@ -41,6 +42,7 @@ const App = () => (
             <Route path="/kunskap" element={<KnowledgeIndex />} />
             <Route path="/kunskap/:slug" element={<KnowledgeArticle />} />
             <Route path="/om-oss" element={<About />} />
+            <Route path="/kundcase/kinab-ab" element={<KinabCase />} />
             <Route path="/kontakt" element={<Contact />} />
           </Route>
           <Route path="*" element={<NotFound />} />

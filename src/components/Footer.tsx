@@ -51,6 +51,9 @@ const Footer = () => {
               <Link to="/om-oss" className="block text-foreground/85 hover:text-primary transition-colors">
                 {t({ sv: "Om oss", en: "About us" })}
               </Link>
+              <Link to="/kundcase/kinab-ab" className="block text-foreground/85 hover:text-primary transition-colors">
+                {t({ sv: "Kundcase – Kinab AB", en: "Customer case – Kinab AB" })}
+              </Link>
               <Link to="/kontakt" className="block text-foreground/85 hover:text-primary transition-colors">
                 {t({ sv: "Kontakt", en: "Contact" })}
               </Link>
