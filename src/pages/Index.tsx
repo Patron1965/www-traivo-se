@@ -37,8 +37,8 @@ const Index = () => {
     <>
       <SEO
         path="/"
-        title={t({ sv: "Traivo – AI-driven fältserviceplanering", en: "Traivo – AI-driven field service planning" })}
-        description={t({ sv: "Nordisk AI-plattform för fältserviceplanering. Ruttoptimering, mobil fältapp och kundportal för avfall, fastighet och teknisk drift.", en: "Nordic AI platform for field service planning. Route optimization, mobile field app and customer portal for waste, property and technical operations." })}
+        title={t({ sv: "Traivo – Ruttoptimering, arbetsorder och fältplanering", en: "Traivo – Route optimization, work orders and field planning" })}
+        description={t({ sv: "Samla ruttoptimering, arbetsorder och planering av fältpersonal i Traivo. Från kundens behov till utfört arbete och faktura. Testa Hjärnan anonymt.", en: "Bring route optimization, work orders and field staff planning together in Traivo. From customer needs to completed work and invoicing. Try the Brain anonymously." })}
       />
       <MondayHero />
       <HowItWorksSection />
